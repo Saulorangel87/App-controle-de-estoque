@@ -1,6 +1,6 @@
 # Notas — Controle de Estoque
 
-**Versão atual: v1.4.0** · Em produção: https://estoque.devsaulo.com.br · Licença MIT
+**Versão atual: v1.4.1** · Em produção: https://estoque.devsaulo.com.br · Licença MIT
 
 ## Stack
 - Backend: Go (net/http puro), SQLite (modernc.org/sqlite), bcrypt + JWT
@@ -104,6 +104,15 @@ App controle de estoque/
   via variável de ambiente/build arg
 - Banco SQLite persistido via volume Docker (`./data`), sobrevive a rebuilds
 - Chave JWT de produção gerada separadamente da chave de desenvolvimento
+
+## Atualização de segurança (v1.4.1, 17/12/2026)
+- Dependências com alertas atualizadas, sem mudança de comportamento: Vite 6.4,
+  react-router-dom 7.18.8 (versão fixa), pacotes do lockfile, `golang.org/x/net`
+  e Go 1.26.12 (`go.mod`, `Backend.Dockerfile` e workflow).
+- O `govulncheck` apontou falhas na biblioteca padrão do Go e em `x/net` que o
+  Dependabot não mostrava; vale rodá-lo na mesma imagem `golang` do build.
+- A VPS roda o deploy por `/usr/local/bin/deploy-apps-vps`, cópia do workflow.
+- Voltar: reverter o merge e rodar o deploy de novo.
 
 ## Pendências conhecidas
 - Publicação na Play Store (provavelmente via TWA — Trusted Web Activity —

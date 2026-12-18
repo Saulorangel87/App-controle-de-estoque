@@ -27,7 +27,7 @@ jobs:
       - name: Configurar Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: "1.26.5" # confirmado no go.mod do projeto
+          go-version: "1.26.12" # confirmado no go.mod do projeto
           cache-dependency-path: ./Backend/go.sum
 
       - name: Buildar e checar o backend (Go)
